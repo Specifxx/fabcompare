@@ -12,7 +12,7 @@ export const dynamic = "force-static";
 
 export const metadata: Metadata = {
   title: "My collection",
-  description: `Track your card collection, singles and sealed, every game: what it is worth today and what it has made against what you paid. Free, nothing to install.`,
+  description: `Track your ${SITE.gameShort} collection, singles and sealed: what it is worth today and what it has made against what you paid. Free, nothing to install.`,
   // Personal page: never indexed, never in the sitemap. Not disallowed in robots.txt, so Google can see the noindex.
   robots: { index: false, follow: false },
   alternates: { canonical: "/collection" },
@@ -24,7 +24,7 @@ export default function CollectionPage() {
   return (
     <div className="mx-auto w-full max-w-3xl py-6 sm:py-10">
       <h1 className="text-2xl font-bold sm:text-3xl">My collection</h1>
-      <p className="mt-2 text-sm opacity-75">Cards and sealed, every game: what it is worth today, and what it has made against what you paid.</p>
+      <p className="mt-2 text-sm opacity-75">{SITE.gameShort} cards and sealed: what it is worth today, and what it has made against what you paid.</p>
       <p className="mt-2">
         <VaultSyncBadge />
       </p>

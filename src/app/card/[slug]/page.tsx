@@ -198,7 +198,7 @@ export default function CardPage({ params }: { params: { slug: string } }) {
           above" the email form). From md the columns are boxes again and the orders reset. */}
       <div className="grid gap-6 md:grid-cols-[minmax(0,320px)_1fr] md:gap-8">
         <div className="contents md:order-1 md:flex md:flex-col md:gap-4">
-          {p.image && <img src={imageAt(p.image, "400w")!} alt={`${name} ${SITE.gameShort} card`} className="hidden w-full rounded-xl md:block" width={400} height={560} />}
+          {p.image && <img src={imageAt(p.image, "400w")!} alt={p.kind === "card" ? `${name} ${SITE.gameShort} card` : `${name} (${SITE.gameShort})`} className="hidden w-full rounded-xl md:block" width={400} height={560} />}
           {/* Price history beside the best price (P1 13): the left column on a desktop, right under the prices on a phone. */}
           <section id="history" className="card-surface order-3 scroll-mt-28 p-4 md:order-none">
             <h2 className="mb-2 text-lg font-bold">Price history</h2>
@@ -326,7 +326,7 @@ export default function CardPage({ params }: { params: { slug: string } }) {
                 <JsonLd data={{ "@context": "https://schema.org", "@type": "FAQPage", mainEntity: [{ "@type": "Question", name: timing.q, acceptedAnswer: { "@type": "Answer", text: timing.a } }] }} />
               </>
             )}
-            <p className="text-muted">Prices from {SITE.stores.length} stores and TCGplayer are checked twice a day.</p>
+            <p className="text-muted">Prices from {SITE.stores.length} stores and TCGplayer are checked every day.</p>
           </section>
         </div>
       </div>

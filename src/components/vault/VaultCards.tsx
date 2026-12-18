@@ -11,7 +11,7 @@ import { fetchSet } from "./useCardPrices";
 type Picked = { hit: OpenHit; printings: { name: string; cents: number | null }[] };
 
 export function VaultCards({ autoFocus = false }: { autoFocus?: boolean }) {
-  const [game, setGame] = useState("pokemon");
+  const [game, setGame] = useState(CARD_GAMES[0].slug);
   const [q, setQ] = useState("");
   const [hits, setHits] = useState<OpenHit[] | null>(null);
   const [busy, setBusy] = useState(false);
@@ -62,6 +62,7 @@ export function VaultCards({ autoFocus = false }: { autoFocus?: boolean }) {
       <label className="ce-vault-label" htmlFor="ce-cards-q">
         Add single cards
       </label>
+      {CARD_GAMES.length > 1 && (
       <div className="ce-cards-games" role="group" aria-label="Game">
         {[{ slug: "", name: "All games" }, ...CARD_GAMES.slice(0, 7)].map((g) => (
           <button
@@ -77,6 +78,7 @@ export function VaultCards({ autoFocus = false }: { autoFocus?: boolean }) {
           </button>
         ))}
       </div>
+      )}
       <input
         id="ce-cards-q"
         className="ce-vault-input"
@@ -84,7 +86,7 @@ export function VaultCards({ autoFocus = false }: { autoFocus?: boolean }) {
         inputMode="search"
         autoComplete="off"
         autoFocus={autoFocus}
-        placeholder={game === "pokemon" || !game ? "Card name, set or number: charizard 4/102" : "Card name, set or number"}
+        placeholder="Card name, set or number"
         value={q}
         onChange={(e) => {
           setQ(e.target.value);
