@@ -306,7 +306,7 @@ export function BestBasketView() {
         <section className="card p-4 sm:p-5">
           <h2 className="text-base font-bold">See which store to buy each one from</h2>
           <p className="mt-1 text-[15px] leading-6 text-muted">
-            TCG Prices Premium shows the store-by-store plan behind this total, with each store&apos;s shipping, available order options and a buy button per
+            Premium shows the store-by-store plan behind this total, with each store&apos;s shipping, available order options and a buy button per
             product. The cheapest price of every product stays free on its own page.
           </p>
           <a className="btn btn-primary mt-3" href="/premium?from=best-basket" onClick={() => trackPremium("premium_cta", { surface: "best-basket", option: active, products: lines.length })}>

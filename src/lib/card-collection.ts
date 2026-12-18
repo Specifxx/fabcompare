@@ -19,7 +19,11 @@
 //
 // Pure: no window, no fetch. The fetching lives in components/vault/useCardPrices.ts.
 
-export const SINGLES_API = (process.env.NEXT_PUBLIC_SINGLES_API || "/singles/api/open").replace(/\/$/, "");
+// FabCompare has no /singles zone of its own (2026-12-18 QA: every product, set, search and collection page asked this site's
+// own /singles/api/open and got a 404, so the chase cards, the card search and the collection's card prices never drew). The
+// open API is CORS-open and CDN-cached on TCG Prices' host, so the browser reads it there; a card links to TCGplayer, never to
+// a /singles page (this site has none) and never to another site of ours.
+export const SINGLES_API = (process.env.NEXT_PUBLIC_SINGLES_API || "https://tcgprices.app/singles/api/open").replace(/\/$/, "");
 export const SINGLES_SITE = "TCG Singles DB";
 export const CARD_PREFIX = "card:";
 /** The open API's history day numbers count from this day (tcgsinglesdb lib/cards.ts HISTORY_EPOCH). */
@@ -28,18 +32,8 @@ const EPOCH_DAY = Math.round(Date.parse(`${SINGLES_EPOCH}T00:00:00Z`) / 86_400_0
 /** At most this many sets are fetched for one collection's prices (a set file is one CDN-cached request). */
 export const MAX_SETS = 80;
 
-/** The games a member can pick, in this order; search with no game looks across all of Singles DB's games. */
-export const CARD_GAMES: { slug: string; name: string }[] = [
-  { slug: "pokemon", name: "Pokémon" },
-  { slug: "pokemon-japan", name: "Pokémon Japan" },
-  { slug: "magic", name: "Magic" },
-  { slug: "yugioh", name: "Yu-Gi-Oh!" },
-  { slug: "one-piece", name: "One Piece" },
-  { slug: "lorcana", name: "Lorcana" },
-  { slug: "riftbound", name: "Riftbound" },
-  { slug: "dragon-ball-fusion-world", name: "Fusion World" },
-  { slug: "digimon", name: "Digimon" },
-];
+/** The games a member can pick: this site is one game, so the card search always asks for it. */
+export const CARD_GAMES: { slug: string; name: string }[] = [{ slug: "flesh-and-blood", name: "Flesh and Blood" }];
 export const gameName = (slug: string) => CARD_GAMES.find((g) => g.slug === slug)?.name ?? slug.replace(/-/g, " ");
 
 export interface CardRef {

@@ -5,6 +5,8 @@
 // TCGplayer's market price and labelled as such. Pure helpers here, so tests/singles-search.test.ts pins them.
 import { CARD_GAMES, SINGLES_API, type OpenHit } from "@/lib/card-collection";
 import { money } from "@/lib/format";
+import { goHref } from "@/lib/affiliate";
+import { tcgplayerProductUrl } from "@/lib/card-collection";
 
 /** A game's name: the collection app's own label, else its slug in title case ("star-wars-unlimited" -> "Star Wars Unlimited"). */
 export const singlesGameName = (slug: string) =>
@@ -13,15 +15,12 @@ export const singlesGameName = (slug: string) =>
 /** How many single cards the sealed results page shows before "See all". */
 export const SINGLES_SHOWN = 6;
 
-export const singlesSearchApi = (q: string) => `${SINGLES_API}/search?q=${encodeURIComponent(q.trim().toLowerCase().slice(0, 80))}`;
+export const singlesSearchApi = (q: string) => `${SINGLES_API}/search?q=${encodeURIComponent(q.trim().toLowerCase().slice(0, 80))}&game=${CARD_GAMES[0].slug}`;
 
-/** The singles app's own results page for the same words (it reads ?q=). */
-export const singlesSearchPage = (q: string) => `/singles/search?q=${encodeURIComponent(q.trim().slice(0, 80))}`;
-
-/** A card's page in the singles app: /singles/<game>/<set>/<card>. Null when a part is missing or not a slug. */
-export function singlesCardHref(h: Pick<OpenHit, "game" | "set" | "s">): string | null {
-  const ok = (x: string) => /^[a-z0-9-]+$/.test(x);
-  return ok(h.game) && ok(h.set) && ok(h.s) ? `/singles/${h.game}/${h.set}/${h.s}` : null;
+/** A card's link: its TCGplayer page through /go (this site has no single-card pages). Null for a hit of another game or a bad id. */
+export function singlesCardHref(h: Pick<OpenHit, "game" | "id">): string | null {
+  if (h.game !== CARD_GAMES[0].slug || !Number.isInteger(h.id) || h.id <= 0) return null;
+  return goHref({ url: tcgplayerProductUrl(h.id), source: "tcgplayer", market: "US" }, h.id, "search_single");
 }
 
 export interface SingleRow {
@@ -42,7 +41,7 @@ export function singleRows(hits: readonly OpenHit[], n = SINGLES_SHOWN): SingleR
     out.push({
       href,
       name: h.no ? `${h.n} (${h.no})` : h.n,
-      sub: `${h.setName} · ${singlesGameName(h.game)}`,
+      sub: h.setName,
       img: h.img,
       price: h.v > 0 ? money(h.v) : null,
     });

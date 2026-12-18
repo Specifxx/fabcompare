@@ -39,7 +39,8 @@ test("llms.txt lists the main sections and every guide", async () => {
   // AEO (2026-12-08): the summary answer engines quote names no eBay or Amazon price, and the free price file is linked.
   const summary = body.split("\n").find((l) => l.startsWith("> ")) ?? "";
   assert.doesNotMatch(summary, /eBay|Amazon/);
-  assert.match(summary, /twice a day/);
+  assert.match(summary, /every day/); // this site syncs once a day (sync.yml), not twice
+  assert.doesNotMatch(body, /\/data[)/]|compare-trading-card-game-prices/); // pages this site does not have
   assert.match(body, /\/prices\.json\)/);
 });
 

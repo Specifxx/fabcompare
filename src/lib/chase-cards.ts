@@ -5,6 +5,8 @@
 // to its own page under /singles. Pure helpers here (tests/chase-cards.test.ts).
 import { cardImage, SINGLES_API, type OpenCard } from "@/lib/card-collection";
 import { money } from "@/lib/format";
+import { goHref } from "@/lib/affiliate";
+import { tcgplayerProductUrl } from "@/lib/card-collection";
 
 export interface GroupTop {
   game: string;
@@ -28,7 +30,7 @@ export interface ChaseRow {
 }
 
 /** The rows to draw (at most `n`, most valuable first as the API sends them); null when the answer is unusable. */
-export function chaseRows(d: GroupTop | null | undefined, n = 8): { rows: ChaseRow[]; setHref: string; cards: number } | null {
+export function chaseRows(d: GroupTop | null | undefined, n = 8, page = "chase"): { rows: ChaseRow[]; cards: number } | null {
   if (!d || !SLUG.test(d.game ?? "") || !SLUG.test(d.set?.slug ?? "") || !Array.isArray(d.top)) return null;
   const rows: ChaseRow[] = [];
   for (const c of d.top) {
@@ -36,8 +38,8 @@ export function chaseRows(d: GroupTop | null | undefined, n = 8): { rows: ChaseR
     const prices = Object.entries(c.p ?? {}).filter(([, v]) => typeof v === "number" && v > 0);
     if (!prices.length) continue;
     const [printing, cents] = prices.sort((a, b) => b[1] - a[1])[0];
-    rows.push({ href: `/singles/${d.game}/${d.set.slug}/${c.s}`, name: c.n, no: c.no, img: cardImage(c.id), price: money(cents), printing: prices.length > 1 ? printing : null });
+    rows.push({ href: goHref({ url: tcgplayerProductUrl(c.id), source: "tcgplayer", market: "US" }, c.id, page), name: c.n, no: c.no, img: cardImage(c.id), price: money(cents), printing: prices.length > 1 ? printing : null });
     if (rows.length >= n) break;
   }
-  return rows.length ? { rows, setHref: `/singles/${d.game}/${d.set.slug}`, cards: d.set.cards } : null;
+  return rows.length ? { rows, cards: d.set.cards } : null;
 }

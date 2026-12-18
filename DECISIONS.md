@@ -3414,3 +3414,14 @@ theres a row anyway", and "if there is no price just have an estimated price for
 - Every sealed product gets an Amazon row. Without a live Creators API price it shows "Check price" and no number. The owner's
   "estimated price ... for amazon" is NOT applied: Amazon's Associates Program Policies 2(b) allow a price only from Amazon or its
   API, and the coordinator is confirming with the owner. Revisit only on the owner's explicit word.
+
+## 2026-12-18: QA pass against Dex and MTG (551 pages crawled, desktop and phone)
+
+- **The card features asked a /singles zone this site does not have.** Every product, set, search and collection page fetched
+  `/singles/api/open/...` on this host and got a 404, so "The cards worth pulling", the search's single cards and the collection's
+  card search and prices never drew. `SINGLES_API` now reads TCG Prices' open route (CORS-open, CDN-cached) and the card search
+  asks for Flesh and Blood only. A card links to its TCGplayer page through `/go` (paid link, said so), never to `/singles/...`
+  (a 404 here) and never to another site of ours. `tests/chase-cards.test.ts` pins it.
+- Copy that still spoke for TCG Prices: the home description ("every trading card game"), About, /sealed, /collection, the app
+  manifest, "tins" and "structure decks" (the game has neither), and "twice a day" (this site syncs once a day). llms.txt no
+  longer lists pages this site does not have (/data, /compare-trading-card-game-prices). /sets no longer links the retired game hub.

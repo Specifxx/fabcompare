@@ -22,7 +22,7 @@ function fetchSets(game: string) {
 
 export function VaultImport() {
   const input = useRef<HTMLInputElement>(null);
-  const [game, setGame] = useState("pokemon");
+  const [game, setGame] = useState(CARD_GAMES[0].slug);
   const [busy, setBusy] = useState(false);
   const [result, setResult] = useState<{ found: Extract<ImportMatch, { kind: "card" }>[]; missed: Extract<ImportMatch, { kind: "miss" }>[] } | null>(null);
   const [note, setNote] = useState("");
@@ -74,6 +74,7 @@ export function VaultImport() {
         Export your collection as CSV from Collectr, the TCGplayer app, ManaBox or a spreadsheet, and drop it here. We match each row by its set and
         card number; anything we can&apos;t match for certain is listed, not guessed. Nothing is added until you say so.
       </p>
+      {CARD_GAMES.length > 1 && (
       <div className="ce-cards-games" role="group" aria-label="Game for rows that don't name one">
         {CARD_GAMES.slice(0, 7).map((g) => (
           <button key={g.slug} type="button" aria-pressed={game === g.slug} onClick={() => setGame(g.slug)}>
@@ -81,6 +82,7 @@ export function VaultImport() {
           </button>
         ))}
       </div>
+      )}
       <div className="ce-vault-backup">
         <button type="button" className="ce-vault-btn" disabled={busy} onClick={() => input.current?.click()}>
           {busy ? "Reading…" : "Choose a CSV file"}

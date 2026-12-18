@@ -10,7 +10,7 @@ export default function manifest(): MetadataRoute.Manifest {
     id: "/",
     name: SITE.name,
     short_name: SITE.shortName,
-    description: `Your card collection's value, every game, with the cheapest place to buy what you want next.`,
+    description: `Your ${SITE.gameShort} collection's value, with the cheapest place to buy what you want next.`,
     start_url: "/collection?src=app",
     scope: "/",
     display: "standalone",
