@@ -46,6 +46,7 @@ const DOMAIN: Record<string, string> = {
   op: "opcompare.app",
   rift: "riftcompare.com",
   tcgprices: "tcgprices.app",
+  fab: "fabcompare.app",
   lorcana: "lorcanacompare.com",
   gundam: "gundamcompare.com",
   cyberpunk: "cyberpunkcompare.com",
