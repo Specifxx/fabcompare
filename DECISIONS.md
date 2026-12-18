@@ -3393,3 +3393,5 @@ line (`fab`). Everything above this entry is TCG Prices' history and still expla
 The repository (Specifxx/fabcompare, private) and the Vercel project were created on 18 Dec, and fabcompare.app was bought the
 same day (owner: "make sure the new sites are all set up fully and indexed"). The first production build needs a `[deploy]`
 subject, so the launch commit carries it on the owner's instruction; from here the daily data commit is the one build a day.
+Vercel added the domain as www.fabcompare.app with the apex 308ing to it, so the canonical host is www (`apexHost: false`);
+RiftCompare's shared alerts and Premium accept both hosts (TCGEmpire PR 1119). The launch release carries this change.
