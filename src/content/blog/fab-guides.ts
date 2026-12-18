@@ -1,12 +1,15 @@
 import type { Post } from "./types";
 
-// FabCompare's own guides (2026-12-18). Written for this site, never copied from TCG Prices (the same words on two of our
+// FabCompare's own guides (2026-12-18). Every guide has a real product photo thumbnail (owner, 18 Dec): BLOG_PHOTOS on the page,
+// and blog/[slug]/opengraph-image draws the same photo into the link preview at build.
+// Written for this site, never copied from TCG Prices (the same words on two of our
 // sites would be duplicate content, and the December core update rewards pages that help someone decide). Each answers one
 // buyer question. Every price is a token filled from the day's data at build (lib/post-render.ts); every product fact
 // (pack counts, MSRP, dates, deck contents) is Legend Story Studios' own or its distributor's, named in the text.
 
 export const outbreakPreorder: Post = {
   slug: "flesh-and-blood-outbreak-booster-box-preorder-price",
+  image: { src: "/blog/flesh-and-blood-outbreak-booster-box-preorder-price/opengraph-image", alt: "Flesh and Blood Outbreak booster box and booster case" },
   title: "Flesh and Blood Outbreak Booster Box: Pre-order Price, Release Date and What's Inside",
   description:
     "Outbreak releases on 12 February 2027. What a booster box and a case hold, the MSRP, the pre-release kit, and where Outbreak pre-orders cost least today.",
@@ -57,6 +60,7 @@ export const outbreakPreorder: Post = {
 
 export const boxVsCase: Post = {
   slug: "flesh-and-blood-booster-box-vs-case",
+  image: { src: "/blog/flesh-and-blood-booster-box-vs-case/opengraph-image", alt: "Usurp the Shadow Throne booster box and booster case" },
   title: "Flesh and Blood Booster Box vs Case: Is the Case Cheaper per Box?",
   description:
     "A Flesh and Blood booster case is four boxes. We compare today's case prices with four single boxes for each recent set, so you can see when the case saves money and when it costs more.",
@@ -108,6 +112,7 @@ export const boxVsCase: Post = {
 
 export const whichProductFirst: Post = {
   slug: "flesh-and-blood-silver-age-vs-armory-deck-vs-booster-box",
+  image: { src: "/blog/flesh-and-blood-silver-age-vs-armory-deck-vs-booster-box/opengraph-image", alt: "A Silver Age deck, an Armory Deck and a Flesh and Blood booster box" },
   title: "Silver Age Deck vs Armory Deck vs Booster Box: Which Flesh and Blood Product to Buy First",
   description:
     "New to Flesh and Blood? What a Silver Age deck, an Armory Deck and a booster box each give you, what they cost today, and which one fits how you want to play.",
