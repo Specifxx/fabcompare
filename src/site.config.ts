@@ -34,7 +34,7 @@ export const SITE: SiteConfig = {
   game: "Flesh and Blood",
   gameShort: "Flesh and Blood",
   domain: "fabcompare.app",
-  apexHost: true,
+  apexHost: false, // Vercel serves www.fabcompare.app; the apex 308s to it (18 Dec)
   disclaimer: "Flesh and Blood is a trademark of Legend Story Studios. FabCompare is not affiliated with, endorsed or sponsored by Legend Story Studios. Product names are used only to describe what stores sell, and product photos are TCGplayer's and the stores' own.",
   tagline: "Compare Flesh and Blood booster box prices",
   description:
