@@ -3387,3 +3387,9 @@ line (`fab`). Everything above this entry is TCG Prices' history and still expla
   pages were deleted with their tests; the crawl, AI-match, new-games and freshness workflows are gone. `ops-monitor.ts`
   checks only what this site runs.
 - Accounts, alerts and Premium are RiftCompare's (TCGEmpire PR 1100 registers `fab`).
+
+## 2026-12-18: Launch release
+
+The repository (Specifxx/fabcompare, private) and the Vercel project were created on 18 Dec, and fabcompare.app was bought the
+same day (owner: "make sure the new sites are all set up fully and indexed"). The first production build needs a `[deploy]`
+subject, so the launch commit carries it on the owner's instruction; from here the daily data commit is the one build a day.
