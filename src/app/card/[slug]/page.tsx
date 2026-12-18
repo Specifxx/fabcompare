@@ -13,7 +13,7 @@ import { SITE } from "@/site.config";
 import { relatedPicks } from "@/lib/related-picks";
 import { byValue, summaryOf, historyOf, indexSignals, looseSingleSetId, meta, priceOf, productBySlug, productsInSet, refCents, setById, setBySlug } from "@/lib/data";
 import { imageAt } from "@/lib/image";
-import { money, pct, shortDate } from "@/lib/format";
+import { money, pct } from "@/lib/format";
 import { buyerRead } from "@/lib/buyer-read";
 import { sourceNameServer } from "@/lib/sources";
 import { MARKETS, MARKET_LABEL, type Market, type Offer } from "@/lib/site-types";
@@ -236,9 +236,12 @@ export default function CardPage({ params }: { params: { slug: string } }) {
               </p>
             </div>
             {quote && (
-              <p className="mt-2 hidden text-sm sm:block" data-store-quote="">
-                {quote.preorder ? "US pre-orders" : "In stock in the US"} from <strong className="tabular">{marketPrice(quote.cents)}</strong> at {sourceNameServer(quote).trim()} before shipping.
-                {checked[quote.source] && <span className="text-muted"> Checked {shortDate(checked[quote.source])} UTC.</span>}
+              // One quotable sentence (GEO, Bill 18 Dec 2026; port of TCG Prices PR 442): price, store and the full day of the check in
+              // ONE sentence, so an answer engine can lift it whole.
+              <p className="mt-2 hidden text-sm sm:block" data-store-quote="" data-answer="">
+                Cheapest {quote.preorder ? "pre-order" : "in-stock"} price for {name} in the US
+                {checked[quote.source] ? ` (checked ${new Date(checked[quote.source]).toLocaleDateString("en-US", { day: "numeric", month: "long", year: "numeric", timeZone: "UTC" })})` : ""}:{" "}
+                <strong className="tabular">{marketPrice(quote.cents)}</strong> at {sourceNameServer(quote).trim()}, before shipping.
               </p>
             )}
             {pack && packCents != null && (
