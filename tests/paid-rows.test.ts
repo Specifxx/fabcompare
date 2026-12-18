@@ -6,9 +6,12 @@ import { readFileSync } from "node:fs";
 
 const read = (f: string) => readFileSync(new URL(`../src/components/${f}`, import.meta.url), "utf8");
 
-test("the Amazon row needs a real price: no price, no row", () => {
+// Owner, 2026-12-18 ("for amazon make sure theres a row anyway"): every sealed product has an Amazon row; without an API
+// price it shows no number at all, only "Check price".
+test("the Amazon row: a real API price, or no number at all", () => {
   const s = read("PriceTable.tsx");
-  assert.match(s, /const amazonRow = amazonUrl && amazonLive \?/);
+  assert.match(s, /const amazonRow = amazonUrl \?/);
+  assert.match(s, /data-amazon-search>Check price</);
   assert.doesNotMatch(s, /Check Amazon|Also check on Amazon/);
 });
 

@@ -2,8 +2,10 @@
 // row comes from TCG Prices' published Flesh and Blood data (Specifxx/tcgcompare data/), joined by TCGplayer product id
 // because both sites run the same engine and the same catalogue ids. What is kept:
 //   - the Flesh and Blood sets (catalog line "fab") and their sealed products
-//   - every store and TCGplayer row of those products; NEVER TCG Prices' eBay listings (its own pass, its own customid) or
-//     Amazon rows: eBay here is a tagged search with our labelled estimate until this site has a keyset share of its own
+//   - every store and TCGplayer row of those products, and TCG Prices' eBay listings for them (owner, 2026-12-18: "we can get
+//     the prices for ebay from tcgprices"): its own API4 pass's results, zero extra eBay calls, retagged with our customid
+//     (fab-<id>; /go retags at click too) and still subject to the 26-hour bound and postage check (lib/ebay-prices.ts).
+//     A product with no eBay listing keeps the tagged search with our labelled estimate. Amazon rows are left behind.
 //   - the stores that have a row here, each store's import status, the day's exchange rates
 //   - price history, store lows, restocks and culled products of those sets (so an old URL still redirects)
 // Run: TCGP_DIR=<checkout of Specifxx/tcgcompare> npx tsx scripts/sync-tcgprices.ts
@@ -13,7 +15,7 @@ import type { SummaryEntry } from "../src/lib/price-store";
 import type { OfferTuple } from "../src/lib/offer-codec";
 
 const LINE = "fab";
-const DROP_SOURCES = new Set(["ebay", "amazon"]);
+const DROP_SOURCES = new Set(["amazon"]);
 
 const SRC = path.resolve(process.env.TCGP_DIR ?? "../tcgcompare");
 const OUT = path.resolve("data");
@@ -38,6 +40,20 @@ export function keepOffer(o: OfferTuple): boolean {
   return Array.isArray(o) && typeof o[0] === "string" && !DROP_SOURCES.has(o[0]);
 }
 
+/** A TCG Prices eBay row with our customid (fab-<product id>) in place of theirs; every other row unchanged. */
+export function retagOffer(o: OfferTuple, pid: string): OfferTuple {
+  if (o[0] !== "ebay" || typeof o[3] !== "string") return o;
+  try {
+    const u = new URL(o[3]);
+    if (u.searchParams.has("customid")) u.searchParams.set("customid", `${LINE}-${pid}`);
+    const t = [...o] as OfferTuple;
+    t[3] = u.toString();
+    return t;
+  } catch {
+    return o;
+  }
+}
+
 async function main() {
   const catalog = readJson<{ generatedAt: string; sets: SetRow[]; products: ProductRow[] } | null>(path.join(SRC, "data/public/catalog.json"), null);
   if (!catalog) throw new Error(`No TCG Prices catalogue at ${SRC}/data/public/catalog.json`);
@@ -59,7 +75,7 @@ async function main() {
   writeJson(path.join(OUT, "public/stores.json"), stores);
   const { decodeEntry, summarize } = await import("../src/lib/price-store");
 
-  // Prices: one file per set, eBay and Amazon rows left behind, the summary rebuilt from what is kept.
+  // Prices: one file per set, Amazon rows left behind, eBay rows retagged, the summary rebuilt from what is kept.
   const pricesOut = path.join(OUT, "public/prices");
   fs.rmSync(pricesOut, { recursive: true, force: true });
   fs.mkdirSync(pricesOut, { recursive: true });
@@ -70,7 +86,7 @@ async function main() {
     const kept: Record<string, Stored> = {};
     for (const [pid, e] of Object.entries(raw)) {
       if (!productIds.has(pid)) continue;
-      const o = (e.o ?? []).filter(keepOffer);
+      const o = (e.o ?? []).filter(keepOffer).map((t) => retagOffer(t, pid));
       offers += o.length;
       kept[pid] = { ...e, o };
       summary[pid] = summarize(decodeEntry(kept[pid] as Parameters<typeof decodeEntry>[0]));
@@ -88,7 +104,8 @@ async function main() {
     updatedAt: meta.updatedAt ?? new Date().toISOString(),
     fx: meta.fx ?? {},
     stores: metaStores,
-    ebay: null,
+    // TCG Prices' eBay pass, whose listings we show (the ops check needs a pass behind every eBay row).
+    ebay: meta.ebay ? { ...(meta.ebay as Record<string, unknown>), source: "tcgprices.app" } : null,
     counts: { cards: 0, sealed: products.length, offers, sets: sets.length },
     sealedFocused: true,
     source: { site: "tcgprices.app", at: meta.updatedAt ?? null, line: LINE },

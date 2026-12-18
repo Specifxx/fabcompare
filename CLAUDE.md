@@ -9,7 +9,8 @@ then the newest entries of `DECISIONS.md` (entries before 2026-12-18 are TCG Pri
 
 - `scripts/sync-tcgprices.ts` (run daily by `.github/workflows/sync.yml`) copies the `fab` line from TCG Prices' public
   data: catalogue, store offers, history, store lows, culled and restock files. It never visits a store and never matches by
-  title. TCG Prices' eBay and Amazon rows are dropped. Never edit `data/` by hand; never write anything private to it.
+  title. TCG Prices' eBay listings are KEPT, retagged `fab-<id>` (owner, 2026-12-18: "we can get the prices for ebay from
+  tcgprices"; zero extra calls, same 26-hour and postage checks); its Amazon rows are dropped. Never edit `data/` by hand; never write anything private to it.
 - `data/demand.json` is borrowed from TCG Prices until this site has its own visitors (`borrowed: true`).
 - The import, crawl, AI-match, new-games and sniper machinery of TCG Prices is not used here; its files may remain in
   `src/lib/import/` but no workflow runs them.
@@ -33,7 +34,10 @@ empty with one line, so the home page uses its one-game branch, and set breadcru
 ## Money
 
 - Paid rows (eBay, TCGplayer) sit at the top of every price table as ordinary rows with a small Ad tag; never "the cheapest".
-- eBay: campaign 5339155912, customid prefix `fab` (`SITE.key`). No eBay Browse calls unless the owner gives a keyset share.
+- eBay: campaign 5339155912, customid prefix `fab` (`SITE.key`). No eBay Browse calls of our own; a product without a TCG Prices
+  eBay listing shows the tagged search with our labelled estimate just under the cheapest store.
+- Amazon (owner, 2026-12-18: "make sure theres a row anyway"): every sealed product has an Amazon row. With no live API price it
+  is a tagged search showing "Check price" and NO number (Associates Program Policies 2(b)); never an estimate on Amazon.
 - No Amazon in pop-ups. The takeover shows sealed only, cases and boxes first; Premium members get no pop-ups.
 - Premium and passes come from RiftCompare's shared account (`premium-member.ts`, key `fab`).
 

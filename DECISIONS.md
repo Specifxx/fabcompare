@@ -3401,3 +3401,16 @@ RiftCompare's shared alerts and Premium accept both hosts (TCGEmpire PR 1119). T
 The copy in `src/lib/advertise/` follows RiftCompare (TCGEmpire DECISIONS.md, same date): Bronze US$1.50 per 1,000 monthly
 visits, ending in 9, min US$19 (Silver 2x+1, Gold 3x+2, all nine 40% off); single listing US$19 a week; Store spotlight US$49;
 shops may pay on results through their own affiliate programme. Prices only change in RiftCompare first, then here byte-for-byte.
+## 2026-12-18 — eBay prices from TCG Prices, an Amazon row on every product
+
+Owner (18 Dec): "we can get the prices for ebay from tcgprices and make sure there are tcgplayer prices and for amazon make sure
+theres a row anyway", and "if there is no price just have an estimated price for ebay or amazon thats lower than the cheapest price".
+
+- `scripts/sync-tcgprices.ts` now keeps TCG Prices' eBay listings for our products (its own API4 pass: zero calls of ours),
+  rewriting `customid` to `fab-<id>` (`/go` retags at click as well). `meta.ebay` carries TCG Prices' pass with
+  `source: "tcgprices.app"`, so the ops check still finds a pass behind every eBay row and still fails a row without postage or
+  past 26 hours. 18 Dec: 71 of 149 products have an eBay price; the rest keep the search row with our labelled estimate.
+- TCGplayer rows were already copied (every product has its TCGplayer row or search).
+- Every sealed product gets an Amazon row. Without a live Creators API price it shows "Check price" and no number. The owner's
+  "estimated price ... for amazon" is NOT applied: Amazon's Associates Program Policies 2(b) allow a price only from Amazon or its
+  API, and the coordinator is confirming with the owner. Revisit only on the owner's explicit word.
