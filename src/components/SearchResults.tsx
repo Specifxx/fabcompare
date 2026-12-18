@@ -3,6 +3,7 @@ import { useEffect, useState } from "react";
 import { useSearchParams } from "next/navigation";
 import { track } from "@vercel/analytics";
 import { SearchBox } from "./SearchBox";
+import { LINES } from "@/lib/lines";
 import { FamilySearch } from "./FamilySearch";
 import { SinglesHits } from "./SinglesHits";
 
@@ -97,7 +98,8 @@ export function SearchResults() {
           )}
         </div>
       )}
-      {q && q.length >= 2 && <FamilySearch q={q} />}
+      {/* One game: no "Searching another game?" link (at most one sister link a page, in the footer). */}
+      {q && q.length >= 2 && LINES.length > 1 && <FamilySearch q={q} />}
     </div>
   );
 }

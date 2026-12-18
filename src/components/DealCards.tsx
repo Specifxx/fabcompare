@@ -3,7 +3,7 @@ import { money } from "@/lib/format";
 import { imageAt } from "@/lib/image";
 import { shortName } from "@/lib/names";
 import { summaryOf, setById, type Deal, type StoreDeal } from "@/lib/data";
-import { lineOfSet } from "@/lib/lines";
+import { LINES, lineOfSet } from "@/lib/lines";
 import { sourceNameServer } from "@/lib/sources";
 import { goHref, subId, tagged } from "@/lib/affiliate";
 import { CartAddButton } from "@/components/cart/CartAddButton";
@@ -18,7 +18,7 @@ import type { Product } from "@/lib/site-types";
 /** The game a product belongs to, "" on a single-game site. */
 export function gameOf(p: Product): { id: string; name: string; short: string } | null {
   const l = lineOfSet(setById(p.setId));
-  return l ? { id: l.id, name: l.name, short: l.short } : null;
+  return l && LINES.length > 1 ? { id: l.id, name: l.name, short: l.short } : null;
 }
 
 function Card({ p, offer, saving, against, againstLabel, page }: { p: Product; offer: Deal["offer"]; saving: number; against: number; againstLabel: string; page: string }) {

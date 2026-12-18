@@ -3425,3 +3425,14 @@ theres a row anyway", and "if there is no price just have an estimated price for
 - Copy that still spoke for TCG Prices: the home description ("every trading card game"), About, /sealed, /collection, the app
   manifest, "tins" and "structure decks" (the game has neither), and "twice a day" (this site syncs once a day). llms.txt no
   longer lists pages this site does not have (/data, /compare-trading-card-game-prices). /sets no longer links the retired game hub.
+
+## 2026-12-18: dark by default, and the last one-game leftovers
+
+Owner, 18 Dec: "the default theme for like a lot of our compare sites except for like, TCG prices, it should be dark theme."
+`SITE.theme.defaultMode` is now `"dark"`; the boot script in `lib/theme.ts` still applies a visitor's saved choice before first
+paint, so nobody who picked light is switched and nothing flashes. Light stays one tap away.
+
+Also from the launch QA (same list as SWUCompare's): the breadcrumb's game crumb pointed at `/` beside Home, so on a one-game
+site it is "Sealed" (product) or "Sets" (set); deal tiles no longer print the game's name above every product; the search page
+no longer offers "Searching another game?" (a second sister link outside the footer); "tins, bundles, collections" left the
+methodology, search and sets descriptions, because Flesh and Blood sells none.
