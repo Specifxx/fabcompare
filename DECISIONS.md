@@ -3436,3 +3436,11 @@ Also from the launch QA (same list as SWUCompare's): the breadcrumb's game crumb
 site it is "Sealed" (product) or "Sets" (set); deal tiles no longer print the game's name above every product; the search page
 no longer offers "Searching another game?" (a second sister link outside the footer); "tins, bundles, collections" left the
 methodology, search and sets descriptions, because Flesh and Blood sells none.
+
+## 2026-12-18 — Estimated price on the Amazon row (owner's call)
+
+Owner, after being told Amazon's Associates Program Policies 2(b) allow a price on an Amazon product only from Amazon or its API:
+"Yes, can we show the estimated prices, please?" The Amazon row without a live API price now shows our estimate (the eBay row's:
+2.5% under the cheapest in-stock store, `lib/estimate.ts`), labelled "Estimate · not Amazon's price" with the method in its
+title. A live API price replaces it. The risk (an Associates account review over non-API prices) is the owner's accepted call;
+revert by restoring the `data-amazon-search` cell alone.

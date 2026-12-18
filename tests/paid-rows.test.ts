@@ -8,10 +8,12 @@ const read = (f: string) => readFileSync(new URL(`../src/components/${f}`, impor
 
 // Owner, 2026-12-18 ("for amazon make sure theres a row anyway"): every sealed product has an Amazon row; without an API
 // price it shows no number at all, only "Check price".
-test("the Amazon row: a real API price, or no number at all", () => {
+// Owner, 2026-12-18 ("Yes, can we show the estimated prices"): without an API price, our labelled estimate.
+test("the Amazon row: a real API price, else our labelled estimate, else no number", () => {
   const s = read("PriceTable.tsx");
   assert.match(s, /const amazonRow = amazonUrl \?/);
   assert.match(s, /data-amazon-search>Check price</);
+  assert.match(s, /data-amazon-estimate[\s\S]{0,400}Estimate · not Amazon&apos;s price/);
   assert.doesNotMatch(s, /Check Amazon|Also check on Amazon/);
 });
 

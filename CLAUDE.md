@@ -37,7 +37,9 @@ empty with one line, so the home page uses its one-game branch, and set breadcru
 - eBay: campaign 5339155912, customid prefix `fab` (`SITE.key`). No eBay Browse calls of our own; a product without a TCG Prices
   eBay listing shows the tagged search with our labelled estimate just under the cheapest store.
 - Amazon (owner, 2026-12-18: "make sure theres a row anyway"): every sealed product has an Amazon row. With no live API price it
-  is a tagged search showing "Check price" and NO number (Associates Program Policies 2(b)); never an estimate on Amazon.
+  shows OUR estimate (2.5% under the cheapest in-stock store), labelled "Estimate · not Amazon's price" (owner, 2026-12-18: "Yes,
+  can we show the estimated prices", after being told Associates Program Policies 2(b) allow only Amazon/API prices); no store
+  in stock: "Check price". A live API price always wins. Never a sort, best price, deal, alert, feed or JSON-LD.
 - No Amazon in pop-ups. The takeover shows sealed only, cases and boxes first; Premium members get no pop-ups.
 - Premium and passes come from RiftCompare's shared account (`premium-member.ts`, key `fab`).
 

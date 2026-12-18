@@ -4,8 +4,8 @@
 // (one price per store; never eBay, TCGplayer or Amazon, never pre-orders, never converted), rounded down to the cent so it is
 // always below the lowest store price and never above it. No store in stock: no estimate. It is always labelled
 // "Estimate · not eBay's price", never a sort, the best price, a deal, an alert, the feed or JSON-LD, and it is never written
-// to data/. Never on an Amazon row: Amazon's Associates Program Policies (2(b), April 2026) allow a price on an Amazon product
-// only from Amazon or its API.
+// to data/. FabCompare exception (owner, 2026-12-18: "Yes, can we show the estimated prices"): the same estimate also stands on the
+// Amazon row while it has no live API price, labelled "Estimate · not Amazon's price"; a live API price always wins.
 import type { Offer } from "./site-types";
 
 const NOT_STORES = new Set(["ebay", "tcgplayer", "amazon"]);

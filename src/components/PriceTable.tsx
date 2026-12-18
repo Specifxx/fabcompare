@@ -258,7 +258,16 @@ export function PriceTable({ ebayQuery, tcgUrl, offers, fx, productId, page, com
       {amazonLive ? (
         <td className="px-2 py-2.5 sm:px-3 text-right font-semibold tabular-nums"><AmazonPrice {...amazonLive} /></td>
       ) : (
+        est ? (
+        // Owner, 18 Dec 2026 ("Yes, can we show the estimated prices"): with no live API price, OUR estimate (2.5% under the
+        // cheapest in-stock store, lib/estimate.ts), labelled, never Amazon's price; a live API price always replaces it.
+        <td className="px-2 py-2.5 sm:px-3 text-right text-muted" data-amazon-estimate title={`Our estimate: 2.5% under the lowest of ${est.n} in-stock store price${est.n === 1 ? "" : "s"} here today. Not Amazon's price; check theirs before you buy.`}>
+          <span className="font-mono italic">≈ {money(est.cents, cur)}</span>
+          <span className="block text-xs leading-tight">Estimate · not Amazon&apos;s price</span>
+        </td>
+      ) : (
         <td className="px-2 py-2.5 sm:px-3 text-right text-xs text-muted" data-amazon-search>Check price</td>
+      )
       )}
       <td className="px-2 py-2.5 sm:px-3 text-right">
         <span className="inline-flex items-center justify-end gap-2">
