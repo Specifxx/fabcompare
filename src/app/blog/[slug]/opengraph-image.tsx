@@ -3,6 +3,7 @@
 // beside its title. A few guides, so a few static PNGs: no ISR writes, no function per visit. A photo that cannot be fetched
 // at build is left out rather than failing the build; tests/blog-photos.test.ts makes sure every post names its photos.
 import { ImageResponse } from "next/og";
+import { photoDataUrl } from "@/lib/og-photo";
 import { SITE } from "@/site.config";
 import { posts } from "@/lib/posts";
 import { blogPhotoUrls } from "@/content/blog/photos";
@@ -14,16 +15,7 @@ export const alt = `A ${SITE.name} guide`;
 export const size = { width: 1200, height: 630 };
 export const contentType = "image/png";
 
-async function dataUrl(src: string): Promise<string | null> {
-  try {
-    const r = await fetch(src, { signal: AbortSignal.timeout(15000) });
-    if (!r.ok) return null;
-    const b = Buffer.from(await r.arrayBuffer());
-    return `data:${r.headers.get("content-type") ?? "image/jpeg"};base64,${b.toString("base64")}`;
-  } catch {
-    return null;
-  }
-}
+const dataUrl = (src: string) => photoDataUrl(src, 15000);
 
 export default async function Image({ params }: { params: { slug: string } }) {
   const p = posts().find((x) => x.slug === params.slug);

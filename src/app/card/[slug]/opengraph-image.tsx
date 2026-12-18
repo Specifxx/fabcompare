@@ -6,7 +6,10 @@
 // Text only, no card art (2026-11-08, the Vercel cost cap): with the art each
 // PNG was ~580 KB, and every one Vercel caches is billed as ISR writes by the
 // 8 KB unit, so these images were most of the sites' ISR bill. Flat colour
-// and text compress to a few dozen KB. Don't put a photo back in.
+// and text compress to a few dozen KB.
+// FabCompare, 2026-12-18 (owner: "good link thumbnails" for Reddit, like Dex/MTG): the product photo is back, on a white
+// plate beside the cheapest price. The catalogue is ~150 products, so the ISR writes are a few dollars a year at most; the
+// sparkline panel shows only when the photo cannot be fetched.
 // 2026-11-18 (owner: "enough detail for someone to process", "insights"): a
 // right-hand panel adds the last 30 days of TCGplayer's market price as a thin
 // line, the week's or month's move in words and how many stores have it in
@@ -17,6 +20,7 @@ import { historyOf, priceOf, productBySlug, refCents, setById, summaryOf } from 
 import { money } from "@/lib/format";
 import { shortName } from "@/lib/names";
 import { moveNote, priceGap, sparkPath, storeName } from "@/lib/share";
+import { photoDataUrl, productPhotoUrl } from "@/lib/og-photo";
 
 export const revalidate = 86400;
 export const generateStaticParams = () => [];
@@ -24,8 +28,9 @@ export const alt = `Price comparison on ${SITE.name}`;
 export const size = { width: 1200, height: 630 };
 export const contentType = "image/png";
 
-export default function Image({ params }: { params: { slug: string } }) {
+export default async function Image({ params }: { params: { slug: string } }) {
   const p = productBySlug(params.slug);
+  const photo = p ? await photoDataUrl(productPhotoUrl(p.id)) : null;
   const t = SITE.theme;
   const name = p ? shortName(p.name) : SITE.name;
   const gap = p ? priceGap(priceOf(p.id).offers, "US") : null;
@@ -37,7 +42,7 @@ export default function Image({ params }: { params: { slug: string } }) {
   const move = sm ? moveNote(sm.change7d, sm.change30d) : null;
   const up = (sm?.change7d ?? sm?.change30d ?? 0) >= 0;
   const stores = sm?.inStockSources ?? 0;
-  const side = !!(spark || move || stores);
+  const side = !photo && !!(spark || move || stores);
   const sub = p ? [setById(p.setId)?.name, p.number].filter(Boolean).join(" · ") : SITE.tagline;
   return new ImageResponse(
     (
@@ -66,6 +71,14 @@ export default function Image({ params }: { params: { slug: string } }) {
             </div>
           )}
         </div>
+        {photo && (
+          <div style={{ display: "flex", flexDirection: "column", alignItems: "center", justifyContent: "center", width: 400, marginLeft: 40 }}>
+            <div style={{ display: "flex", alignItems: "center", justifyContent: "center", width: 400, height: 400, background: "#fff", borderRadius: 24, padding: 20 }}>
+              <img src={photo} alt="" width={360} height={360} style={{ objectFit: "contain" }} />
+            </div>
+            {stores > 0 && <div style={{ fontSize: 24, color: "#cfd6e6", marginTop: 16 }}>{`${stores} ${stores === 1 ? "seller" : "sellers"} in stock`}</div>}
+          </div>
+        )}
         {side && (
           <div style={{ display: "flex", flexDirection: "column", justifyContent: "center", width: 340, marginLeft: 40 }}>
             <div style={{ display: "flex", flexDirection: "column", background: "rgba(255,255,255,0.05)", border: "2px solid rgba(255,255,255,0.12)", borderRadius: 20, padding: "22px 20px" }}>
