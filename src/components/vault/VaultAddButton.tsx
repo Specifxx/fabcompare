@@ -1,0 +1,60 @@
+"use client";
+
+// "I own this" on a product page (src/lib/vault.ts): adds the product to the visitor's collection in this browser,
+// valued in the page's market. Signed in, the list is also kept with the member's account (lib/vault-sync.ts).
+import { useEffect, useState } from "react";
+import { usePremium } from "@/components/premium/usePremium";
+import { startVaultSync } from "@/lib/vault-sync";
+import { addItem, itemKey, onVaultChange, readVault, setItemQty, track, writeVault, type VaultItem } from "@/lib/vault";
+
+export function VaultAddButton({ className = "", hint = true, ...item }: Omit<VaultItem, "qty" | "addedAt"> & { className?: string; hint?: boolean }) {
+  const key = itemKey(item);
+  const [qty, setQty] = useState(0);
+
+  useEffect(() => {
+    const sync = () => setQty(readVault().find((i) => itemKey(i) === key)?.qty ?? 0);
+    sync();
+    return onVaultChange(sync);
+  }, [key]);
+
+  const premium = usePremium();
+  // Signed in, an "I own this" here reaches the account copy too (lib/vault-sync.ts).
+  useEffect(() => {
+    if (premium.status === "member" || premium.status === "free") startVaultSync();
+  }, [premium.status]);
+  const add = () => {
+    // Try first, sign in to sync (owner, 2026-11-26): signed out, the item is kept in this browser; signing in keeps it everywhere.
+    writeVault(addItem(readVault(), item));
+    track("vault_add", { market: item.market, value: item.addedCents / 100, currency: item.currency });
+  };
+  const change = (n: number) => writeVault(setItemQty(readVault(), key, n));
+
+  if (!qty)
+    return (
+      <div className={`ce-vault-add ${className}`}>
+        <button type="button" className="ce-vault-btn" onClick={add} title="Track what your collection is worth. Free, no sign-up needed.">
+          <span aria-hidden="true">+</span> I own this
+        </button>
+        {hint && <span className="ce-vault-hint">Track what your collection is worth. Free, no sign-up needed.</span>}
+      </div>
+    );
+  return (
+    <div className={`ce-vault-add ${className}`}>
+      <span className="ce-vault-btn is-in" role="status">
+        <span aria-hidden="true">✓</span> In your collection
+      </span>
+      <span className="ce-vault-qty" aria-label="How many you own">
+        <button type="button" onClick={() => change(qty - 1)} aria-label="One fewer">
+          −
+        </button>
+        <span className="tabular">{qty}</span>
+        <button type="button" onClick={() => change(qty + 1)} aria-label="One more">
+          +
+        </button>
+      </span>
+      <a className="ce-vault-link" href="/collection">
+        See my collection →
+      </a>
+    </div>
+  );
+}

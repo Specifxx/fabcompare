@@ -1,0 +1,15 @@
+node_modules
+.next
+/out
+.env
+.env.local
+.env*.local
+*.tsbuildinfo
+.vercel
+data/.cache
+data/amazon-live/
+sisters/
+data/crawl/listings.json
+data/crawl/ai-shadow-cache.json
+/social-movers/
+singles-data/

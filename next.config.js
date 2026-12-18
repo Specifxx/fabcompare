@@ -1,0 +1,56 @@
+/** @type {import('next').NextConfig} */
+// Cost notes (TCG Prices' engine, DECISIONS.md): public pages read committed JSON under data/, never a database, so the
+// data files ship with every server function. One CDN copy per catalogue URL: the product, set, sealed, hub and pre-order
+// pages are `dynamic = "force-dynamic"` and Vercel's CDN keeps each rendered copy for a day, serving it stale for another
+// day while one render refreshes it. No ISR write, nothing prerendered at build. The header never covers /go or /api.
+const CDN_CACHE = "public, s-maxage=86400, stale-while-revalidate=86400";
+const CDN_PAGES = ["/card/:slug", "/sets/:slug", "/sealed/:type", "/games/:slug", "/games/:slug/:type", "/preorders/:slug", "/stores/:key"];
+
+module.exports = {
+  reactStrictMode: true,
+  poweredByHeader: false,
+  images: {
+    // Product photos come straight from TCGplayer's CDN; Vercel image optimisation is billed per image, so it stays off.
+    unoptimized: true,
+  },
+  experimental: {
+    outputFileTracingIncludes: {
+      // data/amazon: ASINs; data/amazon-live: the prices this build fetched (lib/amazon-live.ts), off until credentials exist.
+      "/**": ["./data/public/**/*", "./data/history/**/*", "./data/store-lows/**/*", "./data/amazon/*.json", "./data/amazon-live/*.json"],
+    },
+  },
+  async redirects() {
+    return [
+      // The Vercel project alias 308s to the real host; /api/* is left alone so a webhook is never sent through a redirect.
+      { source: "/", has: [{ type: "host", value: "fabcompare.vercel.app" }], destination: "https://fabcompare.app/", permanent: true },
+      { source: "/:path((?!api/).+)", has: [{ type: "host", value: "fabcompare.vercel.app" }], destination: "https://fabcompare.app/:path", permanent: true },
+      { source: "/deals", destination: "/tools/deal-finder", permanent: true },
+      // One game: the game list and the game hub are the home page's job. /games/flesh-and-blood/<type> pages stay.
+      { source: "/games", destination: "/", permanent: true },
+      { source: "/games/:slug", destination: "/", permanent: true },
+      { source: "/games/:slug/:type", destination: "/sealed/:type", permanent: true },
+    ];
+  },
+  // The shared account and alert service, on THIS site's own address (owner, 2026-11-19: sign-in never sends a visitor to another
+  // site). Vercel proxies these paths to the service; the browser's address bar never leaves this site.
+  async rewrites() {
+    const afterFiles = [
+      { source: "/account-service/alerts/:path(confirm|manage|unsubscribe)", destination: "https://riftcompare.com/api/sister-alerts/:path" },
+      { source: "/account-service/oauth/:provider(google|discord)", destination: "https://riftcompare.com/api/sister-premium/oauth/:provider" },
+      { source: "/account-service/oauth/:provider(google|discord)/callback", destination: "https://riftcompare.com/api/auth/oauth/:provider/callback" },
+    ];
+    return { beforeFiles: [], afterFiles, fallback: [] };
+  },
+  async headers() {
+    return [
+      ...CDN_PAGES.map((source) => ({ source, headers: [{ key: "Vercel-CDN-Cache-Control", value: CDN_CACHE }] })),
+      {
+        source: "/:path*",
+        headers: [
+          { key: "X-Content-Type-Options", value: "nosniff" },
+          { key: "Referrer-Policy", value: "strict-origin-when-cross-origin" },
+        ],
+      },
+    ];
+  },
+};

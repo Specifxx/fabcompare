@@ -1,0 +1,123 @@
+import { test } from "node:test";
+import assert from "node:assert/strict";
+import { storePriceTrusted, ebayReferenceUsd, ebayTrusted, tcgplayerOfferCents, launchReferenceCents, heldLaunchReference, heldCentsFor, nextLaunchRefs, LAUNCH_REF_HOLD_H } from "@/lib/import/sanity";
+
+test("a TCGplayer low under half the market shows the market price", () => {
+  // Hyperia City booster box, 2026-10-27: low $1.00, market $150.67.
+  assert.equal(tcgplayerOfferCents([100], 15067), 15067);
+  assert.equal(tcgplayerOfferCents([13999], 15067), 13999);
+  assert.equal(tcgplayerOfferCents([], 15067), 15067);
+  assert.equal(tcgplayerOfferCents([500], null), 500);
+  assert.equal(tcgplayerOfferCents([1], 15), 1);
+  assert.equal(tcgplayerOfferCents([], null), null);
+});
+
+test("eBay rows need a reference and must sit within 0.25x-4x of it", () => {
+  // Stardust Trails booster pack, 2026-10-27: no TCGplayer price, stores ~$5-12,
+  // eBay rows at $74-$129 were booster boxes.
+  const ref = ebayReferenceUsd(null, [12, 5.5, 6.65].map((d) => d * 100));
+  assert.equal(ref, 550);
+  assert.equal(ebayTrusted(8263, ref), false);
+  assert.equal(ebayTrusted(700, ref), true);
+  assert.equal(ebayTrusted(700, null), false);
+  assert.equal(ebayReferenceUsd(15067, [100]), 15067);
+});
+
+test("a cheap product's store price far above it is another product (a pack at the box's price)", () => {
+  assert.equal(storePriceTrusted(10999, 219, 0.5), false); // bescards pack at US$109.99 vs a US$2.19 pack
+  assert.equal(storePriceTrusted(499, 219, 0.5), true); // a normal single-pack ask
+  assert.equal(storePriceTrusted(1500, 219, 0.5), true);
+  assert.equal(storePriceTrusted(50, 219, 0.5), true); // a cent-level low on a cheap product stays
+  assert.equal(storePriceTrusted(10999, 3000, 0.5), true); // from US$3 the old band: 3.7x
+  assert.equal(storePriceTrusted(13000, 3000, 0.5), false);
+  assert.equal(storePriceTrusted(1000, 3000, 0.5), false);
+  assert.equal(storePriceTrusted(99999, null, 0.5), true);
+});
+
+test("an upcoming product is judged against the stores' median when TCGplayer's pre-order market is above it", () => {
+  // Riftbound Legacy Vault Bundle, 2026-11-20 data: TCGplayer market US$94.65; Rift Compare's in-stock shops in USD.
+  const shops = [4999, 4587, 4396, 4396, 3145, 4190, 4543, 4543, 4333, 4657];
+  const ref = launchReferenceCents(9465, shops);
+  assert.equal(ref, 4469.5);
+  // Against the market every shop but one fell under the 50% floor; against the median all ten stand.
+  assert.equal(shops.filter((u) => storePriceTrusted(u, 9465, 0.5)).length, 1);
+  assert.equal(shops.filter((u) => storePriceTrusted(u, ref, 0.5)).length, 10);
+  // A box priced like a pack is still another product.
+  assert.equal(storePriceTrusted(1500, ref, 0.5), false);
+});
+
+test("the launch reference never rises above TCGplayer's market and needs three stores", () => {
+  assert.equal(launchReferenceCents(5000, [9000, 9500, 9900]), 5000);
+  assert.equal(launchReferenceCents(9465, [3000, 3100]), 9465); // two cheap shops cannot move it
+  assert.equal(launchReferenceCents(null, [3000, 3100, 3200]), null);
+  assert.equal(launchReferenceCents(9465, [3000, 3100, 3200, 3300]), 3150);
+});
+
+test("a launch reference 3+ stores set stands when one store leaves, for a week, and never rises above the market", () => {
+  // Weiss Schwarz Persona 30th box, 2 Dec 2026: three US pre-orders US$43.99, 44.95, 63.00 against a US$199.69 market.
+  const market = 19969;
+  const set = launchReferenceCents(market, [4399, 4495, 6300]);
+  assert.equal(set, 4495);
+  // 3 Dec: one store left. Without the held reference the other two fall under half the market…
+  assert.equal(heldLaunchReference(market, [4399, 4495], null), market);
+  assert.equal(storePriceTrusted(4399, market, 0.5), false);
+  // …with it they stand, at the same band they passed the day before.
+  const ref = heldLaunchReference(market, [4399, 4495], set);
+  assert.equal(ref, 4495);
+  assert.equal(storePriceTrusted(4399, ref, 0.5), true);
+  // A box priced like a pack is still another product.
+  assert.equal(storePriceTrusted(1500, ref, 0.5), false);
+  // No store left: nothing to judge, the market stands. A held reference never rises above the market.
+  assert.equal(heldLaunchReference(market, [], set), market);
+  assert.equal(heldLaunchReference(3000, [2900], set), 3000);
+  // Three stores today decide on their own, held or not.
+  assert.equal(heldLaunchReference(market, [9000, 9100, 9200], set), 9100);
+  assert.equal(heldLaunchReference(null, [4399], set), null);
+});
+
+test("heldCentsFor: only within the week, and only while one of the stores that set it still lists the product", () => {
+  const now = new Date("2026-12-03T13:00:00Z");
+  const r = { cents: 4495, at: "2026-12-02T18:15:05.556Z", stores: ["cardboardfiat", "tcgguy", "tefuda"] };
+  assert.equal(heldCentsFor(r, ["cardboardfiat", "tcgguy"], now), 4495);
+  // A newcomer alone is never judged against it (it could be the very listing the market floor should catch).
+  assert.equal(heldCentsFor(r, ["newshop"], now), null);
+  assert.equal(heldCentsFor(r, [], now), null);
+  assert.equal(heldCentsFor(r, ["tcgguy"], new Date(Date.parse(r.at) + (LAUNCH_REF_HOLD_H + 1) * 3_600_000)), null);
+  assert.equal(heldCentsFor(undefined, ["tcgguy"], now), null);
+});
+
+test("nextLaunchRefs: today's 3+-store reference replaces yesterday's; 3+ stores at the market drop it; old ones expire", () => {
+  const now = new Date("2026-12-03T13:00:00Z");
+  const hoursAgo = (h: number) => new Date(now.getTime() - h * 3_600_000).toISOString();
+  const st = ["a", "b", "c"];
+  const prev = new Map([
+    [1, { cents: 4495, at: hoursAgo(24), stores: st }],
+    [2, { cents: 5000, at: hoursAgo(LAUNCH_REF_HOLD_H + 1), stores: st }],
+    [3, { cents: 6000, at: hoursAgo(1), stores: st }],
+    [4, { cents: 7000, at: hoursAgo(2), stores: st }],
+    [5, { cents: 4495, at: hoursAgo(2), stores: st }],
+  ]);
+  const judged = new Map<number, { cents: number; stores: string[] } | null>([[3, { cents: 5900.5, stores: ["c", "a", "d"] }], [5, null]]);
+  const out = nextLaunchRefs(prev, judged, now, (id) => id !== 4);
+  assert.deepEqual(out.get(1), { cents: 4495, at: hoursAgo(24), stores: st }); // kept, its own time
+  assert.equal(out.has(2), false); // expired
+  assert.deepEqual(out.get(3), { cents: 5901, at: now.toISOString(), stores: ["a", "c", "d"] }); // set again today
+  assert.equal(out.has(4), false); // no longer upcoming
+  assert.equal(out.has(5), false); // 3+ stores today put the median at the market: the old lower reference goes
+});
+
+test("underPeers: a box far under every other store in its market is dropped (OP-18 at US$94.99, 2026-12-17)", async () => {
+  const { underPeers } = await import("@/lib/import/sanity");
+  const o = (source: string, cents: number, market = "US") => ({ source, market, cents, inStock: true });
+  const list = [o("smoke", 9499), o("ce", 11499), o("wulf", 16499), o("a", 17499), o("b", 18499), o("c", 19999), o("d", 18999), o("eu1", 9999, "EU"), o("eu2", 16990, "EU"), o("eu3", 17000, "EU")];
+  assert.deepEqual([...underPeers(list, "The Dominance of God Booster Box")].map((x) => x.source).sort(), ["ce", "smoke"]);
+  // Three in a market is too few to judge.
+  assert.equal(underPeers(list.filter((x) => x.market === "EU"), "The Dominance of God Booster Box").size, 0);
+  // A pack: half the median.
+  assert.equal(underPeers([o("p", 600), o("q", 1000), o("r", 1000), o("t", 1000)], "The Dominance of God Booster Pack").size, 0);
+  assert.equal(underPeers([o("p", 400), o("q", 1000), o("r", 1000), o("t", 1000)], "The Dominance of God Booster Pack").size, 1);
+  // Near TCGplayer's market it stays (old stock at shelf price, the other shops marked up): US$49.95 against a US$41 market.
+  const usd = { marketUsdCents: 4104, usd: (x: { cents: number }) => x.cents };
+  assert.equal(underPeers([o("old", 4995), o("q", 9999), o("r", 9999), o("t", 9999)], "Valiant Smashers Booster Box", usd).size, 0);
+  assert.deepEqual([...underPeers(list, "The Dominance of God Booster Box", { marketUsdCents: 17994, usd: (x) => x.cents })].map((x) => x.source).sort(), ["ce", "smoke"]);
+});
