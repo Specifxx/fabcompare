@@ -3395,3 +3395,9 @@ same day (owner: "make sure the new sites are all set up fully and indexed"). Th
 subject, so the launch commit carries it on the owner's instruction; from here the daily data commit is the one build a day.
 Vercel added the domain as www.fabcompare.app with the apex 308ing to it, so the canonical host is www (`apexHost: false`);
 RiftCompare's shared alerts and Premium accept both hosts (TCGEmpire PR 1119). The launch release carries this change.
+
+## 2026-12-18: Advertising prices cut to the rate rule (owner: "way too expensive ... around $50 a month")
+
+The copy in `src/lib/advertise/` follows RiftCompare (TCGEmpire DECISIONS.md, same date): Bronze US$1.50 per 1,000 monthly
+visits, ending in 9, min US$19 (Silver 2x+1, Gold 3x+2, all nine 40% off); single listing US$19 a week; Store spotlight US$49;
+shops may pay on results through their own affiliate programme. Prices only change in RiftCompare first, then here byte-for-byte.
