@@ -26,6 +26,9 @@ empty with one line, so the home page uses its one-game branch, and set breadcru
 - Guides (`src/content/blog/`) are FabCompare's own, each answering one buyer question with live price tokens. Never copy
   a TCG Prices guide. Never invent a pack count, MSRP, release date or deck content: take them from Legend Story Studios or
   its distributor and say so.
+- **Every guide shows a real product photo (owner, 2026-12-18):** 1-3 TCGplayer product ids per post in
+  `src/content/blog/photos.ts` (`BLOG_PHOTOS`), drawn as its thumbnail and into its link preview
+  (`blog/[slug]/opengraph-image.tsx`). Never a drawn cover or AI art. `tests/blog-photos.test.ts` fails a post without one.
 
 ## Money
 
