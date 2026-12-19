@@ -3469,3 +3469,10 @@ flagship sites ... can have those pop-up ads." Flagships (RiftCompare, DexCompar
   `&& ADS_ON`, every pop-up switch `&& POPUPS_ON` (`tests/traffic-gate.test.ts`). The gate only turns things off: a switch that
   is false stays false. Paid price rows, buy buttons and Premium are not ads here and are never gated.
 - The site switches on by itself at the first build after it crosses a line. Never hand-edit the JSON to force ads on.
+
+## 2026-12-19: the daily data commit is authored by github-actions[bot]
+
+Vercel blocked the 19 Dec data commit ("Git author actions must have access to the project on Vercel"; commit status "Deployment
+was blocked"): `actions@users.noreply.github.com` maps to the GitHub user "actions". Nothing merged since launch had gone live.
+`sync.yml` now commits as `github-actions[bot]` (what TCG Prices uses; SWUCompare PR 11 is the same fix), and a manual run with
+`release: true` makes the data commit even when prices did not change, to recover a release Vercel did not build.
