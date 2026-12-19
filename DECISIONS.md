@@ -3444,3 +3444,11 @@ Owner, after being told Amazon's Associates Program Policies 2(b) allow a price 
 2.5% under the cheapest in-stock store, `lib/estimate.ts`), labelled "Estimate · not Amazon's price" with the method in its
 title. A live API price replaces it. The risk (an Associates account review over non-API prices) is the owner's accepted call;
 revert by restoring the `data-amazon-search` cell alone.
+
+## 2026-12-19: calmer pop-ups (owner)
+
+A visitor wrote that a site of ours was "really annoying … mandatory pop up ads, with countdown timers … avoid it". The owner: "make
+the pop-ups less mandatory … like 3 seconds". The takeover pop-up now locks its close button for 3 s (was 5), shows at most every
+second page, never comes back on a page after it was closed (the 45-60 s same-page repeat is gone), and shows at most 6 times a visit
+(was 8-12). Holdouts, Premium exclusion and the window are unchanged. Events carry a new settings version so the old and new periods
+read apart.
