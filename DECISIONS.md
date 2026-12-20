@@ -3476,3 +3476,9 @@ Vercel blocked the 19 Dec data commit ("Git author actions must have access to t
 was blocked"): `actions@users.noreply.github.com` maps to the GitHub user "actions". Nothing merged since launch had gone live.
 `sync.yml` now commits as `github-actions[bot]` (what TCG Prices uses; SWUCompare PR 11 is the same fix), and a manual run with
 `release: true` makes the data commit even when prices did not change, to recover a release Vercel did not build.
+
+## 2026-12-20: The guides get a row of their own on the home page (owner)
+
+Owner, 20 Dec: guides are "our biggest lever to get visitors … very easily accessible" on the home page. Ported from TCG Prices
+(tcgcompare, same date): the folded "Guides" line at the foot of the home page becomes `HomeGuides`, a store row right after the
+product rows, the four newest guides with real product photos (content/blog/photos.ts). Swipe row on phones, four across from lg.
