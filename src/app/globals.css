@@ -2531,3 +2531,11 @@ table .btn-primary, table .btn-tcg {
     radial-gradient(80% 90% at 85% 0%, rgb(86 142 222 / 0.35), transparent 65%),
     linear-gradient(165deg, rgb(22 46 92), rgb(14 28 58)) !important;
 }
+
+/* The line under a page's heading is swapped for the visitor's own market once the page runs (components/AnswerLine.tsx). The longest
+   of its six versions, unseen, keeps the height, so nothing below it moves. */
+@layer components {
+  .answer-line { display: grid; }
+  .answer-line > span, .answer-line::before { grid-area: 1 / 1; }
+  .answer-line::before { content: attr(data-hold); visibility: hidden; }
+}
