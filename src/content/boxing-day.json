@@ -1,0 +1,13 @@
+{
+  "game": "Flesh and Blood",
+  "poster": [682814,624348,641710,528086,705070],
+  "lights": ["40 80 210","255 180 70","20 140 150"],
+  "items": [
+    {"id":682814,"name":"Omens of the Third Age Booster Box","slug":"omens-of-the-third-age-booster-box","r":{"US":[35.99,"Blue Mist",39.99],"CA":[54.95,"Invasion Inc",75],"UK":[75,"Lvl Up Gaming UK",null],"EU":[79.99,"Pokeca",89.99],"AU":[73.45,"Gameology",85]}},
+    {"id":705070,"name":"Usurp the Shadow Throne Booster Box","slug":"usurp-the-shadow-throne-booster-box","r":{"US":[73.99,"Blue Mist",74.99],"CA":[109.9,"The Mana Lounge",115],"UK":[79.99,"JustPlay",88.99],"EU":[79.99,"GamerzParadize",84.95],"AU":[129,"Luna Cards",129]}},
+    {"id":624348,"name":"High Seas Booster Box","slug":"high-seas-booster-box","r":{"US":[79.99,"Gamezenter",84.99],"CA":[104.99,"MK Cards",104.99],"UK":[70,"Lvl Up Gaming UK",85],"EU":[84.95,"Mirai Cards Portugal",82.95],"AU":[129,"Fluke & Box",99.95]}},
+    {"id":528086,"name":"Heavy Hitters Booster Box","slug":"heavy-hitters-booster-box","r":{"US":[71.99,"Hobby Addicts",71.44],"CA":[84.95,"GamesLand Canada",106.24],"UK":[70,"Lvl Up Gaming UK",85],"EU":[79.9,"Spielewelt Amberg",79.9],"AU":[109,"Fluke & Box",136.99]}},
+    {"id":641710,"name":"Super Slam Booster Box","slug":"super-slam-booster-box","r":{"US":[42,"Stomping Grounds",40],"CA":[59.9,"The Mana Lounge",59.99],"UK":[50,"Dice & Destiny",50],"EU":[75,"La Escotilla",75],"AU":[69,"Fluke & Box",50]}},
+    {"id":664844,"name":"Compendium of Rathe Booster Box","slug":"compendium-of-rathe-booster-box","r":{"US":[64.99,"Zulus Games",54.99],"CA":[99.95,"Shopverse",99.95],"UK":[86,"Living Realms",86],"EU":[110,"Magic Omens",110],"AU":[119.95,"Unplugged Games",119.95]}}
+  ]
+}
