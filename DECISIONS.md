@@ -3915,3 +3915,18 @@ small pair under the rows and "the chart is on the full page only".
 - **The traffic gate still decides** (`ADS_ON`, owner, 2026-12-19: ads at 100 visitors a day): under it neither block is drawn and the panel
   opens on the price history and the rows. The gate turns both on by itself.
 - Unchanged: placements (`quickview-mini-…`), the price rows, their order and Ad tags, and every page's server HTML. `tests/quick-view-order.test.ts`.
+
+## 2026-12-28 · The new home page, and the quick view's listings for every site (owner)
+
+Owner, the same day: the quick view layout is for "every single website". The home page parts are DexCompare's, in this site's own look.
+
+- **Quick view:** TCGplayer's and eBay's listings no longer wait for the ads gate; this replaces "The traffic gate still decides" above. Only the Amazon
+  picks still do. eBay's listings are the ones TCG Prices found, read from our own files; a market with none gets one slim "Search eBay" line with no price.
+- **Hero:** eight real cards fall in out of focus and sharpen, over the full width; three on a phone; a still picture under reduced motion. One screen high.
+- **Two ad places at the top**, behind the ads gate: a small case of two products in the hero, and two wide cards (TCGplayer, eBay) right under it. Off today: the
+  gate opens at 100 visitors a day.
+- **"See what's moving before you buy"** replaces the boxes shelf, the Premium block and "Today's top deals". A board needs three real rows. The US fills all six, Canada four, the UK, Australia and Europe two, Singapore none today;
+  a market that fills none shows the US boards, in US$. The boxes, deals and movers pages stay linked from the hero, the menu and the boards.
+- **"Suggested for you"** panel for everyone without Premium, behind the pop-up gate (off today). From a visit's second page, no timer, nothing locked, minimised
+  stays minimised, and it gives way to a buy button. One prompt a visit still holds.
+- **No giveaway sign:** this site runs no giveaway. Titles, descriptions, h1, canonicals, structured data, addresses and caching are unchanged.

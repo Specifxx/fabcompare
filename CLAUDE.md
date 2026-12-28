@@ -34,8 +34,13 @@ empty with one line, so the home page uses its one-game branch, and set breadcru
 ## Money
 
 - Paid rows (eBay, TCGplayer) sit at the top of every price table as ordinary rows with a small Ad tag; never "the cheapest".
-- Quick view (owner, 2026-12-28): eBay's live listings top right, TCGplayer's under the photo (both under the traffic gate), then a short
+- Quick view (owner, 2026-12-28): eBay's live listings top right, TCGplayer's under the photo (both always shown, never behind the
+  traffic gate; a block with nothing in it is not drawn), then a short
   price history, then the price rows. `tests/quick-view-order.test.ts`.
+- Home (owner, 2026-12-28): hero with real cards falling into focus, then `HomeMoving` ("See what's moving before you buy": only boards with 3+ real rows,
+  `lib/home-moving.ts`), then the rest. Behind the ads gate (`ADS_ON`): `HeroAd` in the hero and `BrowseAds` right under it. Behind the pop-up gate
+  (`POPUPS_ON`): the "Suggested for you" panel, never on a visit's first page. `lib/suggest-panel.ts` and `SuggestPanel.tsx` are DexCompare's, byte for byte.
+  No giveaway here. `tests/home-ads.test.ts`, `tests/home-moving.test.ts`, `tests/suggest-panel.test.ts`.
 - eBay: campaign 5339155912, customid prefix `fab` (`SITE.key`). No eBay Browse calls of our own; a product without a TCG Prices
   eBay listing shows the tagged search with our labelled estimate just under the cheapest store.
 - Amazon (owner, 2026-12-18: "make sure theres a row anyway"): every sealed product has an Amazon row. With no live API price it
