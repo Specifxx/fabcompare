@@ -59,9 +59,14 @@ release. Previews are off; `claude/*` branches never deploy.
 No database, no accounts table, no mail key. No `generateStaticParams` on data-heavy pages; no page revalidates under
 21600 seconds; plain `<a>` with `prefetch={false}`; image optimisation off (`tests/cost-rules.test.ts`, `tests/vercel-cost.test.ts`).
 
+## Actions minutes are metered here (owner, 2026-12-28)
+
+This repository is private: every job counts against the account's 2,000 free minutes a month, rounded up per job. When they run out the daily
+price job stops too. No checks on a push to `main`, one job per pull request, nothing scheduled more than once a day. `tests/actions-minutes.test.ts`.
+
 ## The site watches itself
 
-`ops-monitor.yml` runs `scripts/ops-monitor.ts` every three hours (live pages, alert feed, sitemap, sync age, catalogue
+`ops-monitor.yml` runs `scripts/ops-monitor.ts` once a day (live pages, alert feed, sitemap, sync age, catalogue
 size) and publishes to the `ops-status` branch for Empire HQ. A new scheduled job or limit gets a check there.
 
 ## URL freeze, and no surprise navigation (owner, 2026-11-17)
