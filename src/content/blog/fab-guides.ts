@@ -36,7 +36,7 @@ export const outbreakPreorder: Post = {
 <ul>
 <li><strong>Booster box (display):</strong> 24 packs, 16 cards per pack. Legend Story Studios' distributor lists the MSRP at US$129.99.</li>
 <li><strong>Booster case:</strong> 4 booster boxes.</li>
-<li><strong>Set size:</strong> 274 cards, with six new heroes. Two of them, Mortimer, Living Virus and A-01, First Cogwarden, also lead the Silver Age Outbreak decks.</li>
+<li><strong>Set size:</strong> 274 cards, with six new heroes. Two of them, Mortimer, Living Virus and A-01, First Cogwarden, also lead the Silver Age Outbreak decks. Every card shown so far is in the <a href="/blog/flesh-and-blood-outbreak-card-gallery">Outbreak card gallery</a>.</li>
 </ul>
 <p>A case is simply four boxes in the factory carton. Whether it is worth buying as a case depends on its price against four single boxes, which we cover in <a href="/blog/flesh-and-blood-booster-box-vs-case">booster box vs case</a>.</p>
 
