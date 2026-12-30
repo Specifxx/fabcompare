@@ -30,6 +30,8 @@ export const outbreakPreorder: Post = {
 {{sealed:24914}}
 <p>Open a product to compare every store in your country, with delivery where the store shows it. A store's pre-order price is its own; we never convert one currency into another.</p>
 
+<p>Not set on Outbreak? The other recent boxes are ranked by price in <a href="/blog/cheapest-flesh-and-blood-booster-box">the cheapest Flesh and Blood booster box</a>.</p>
+
 <h2>What is in an Outbreak booster box and case</h2>
 <ul>
 <li><strong>Booster box (display):</strong> 24 packs, 16 cards per pack. Legend Story Studios' distributor lists the MSRP at US$129.99.</li>
