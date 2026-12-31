@@ -9,6 +9,7 @@
 // structured data, and the strips sit below the price comparison, never
 // between a visitor and the price rows.
 import { heldEbay, type HeldEbay } from "./ebay-turn";
+import { orderSealed } from "./sealed-rank";
 import { readFileSync } from "node:fs";
 import path from "node:path";
 import { ebayQueryOf, tcgplayerSlugOf } from "@/lib/lines";
@@ -192,15 +193,20 @@ export function sealedRailAds(limit = 10): CardAds {
     const [views, clicks] = demandOf(productFacts(r.p), HOME_DEMAND);
     return views + clicks * CLICK_WEIGHT;
   };
-  railMemo ??= rankItems(
+  railMemo ??= orderSealed(
+    rankItems(
     rows().filter((r) => r.p.kind === "sealed" && r.p.image && r.p.sealedType !== "Insert" && r.tcgplayer && (r.ref ?? 0) >= 100),
     (r) => productFacts(r.p),
     HOME_DEMAND,
     { explore: false },
   )
     .map((r) => ({ r, p: pop(r) }))
-    .sort((a, b) => b.p - a.p)
-    .map(({ r }) => ({ ...tile(r.p, { ...r.tcgplayer!, cents: r.ref ?? r.tcgplayer!.cents }, r.ref), eb: heldEbay(r.ebay) }));
+    .sort((a, b) => b.p - a.p),
+    // Boxes and cases everywhere (owner, 2026-12-18; lib/sealed-rank.ts): the popular SET first, then its case, box, bundle; the
+    // rest only to fill. Replaces strict popularity (2026-12-08) on the rails only; the takeover keeps popularSealed().
+    (x) => ({ set: String(x.r.p.setId), type: `${x.r.p.sealedType ?? ""} ${x.r.p.name}`, pop: x.p, live: true }),
+    { limit: 60, min: 60 },
+  ).map(({ r }) => ({ ...tile(r.p, { ...r.tcgplayer!, cents: r.ref ?? r.tcgplayer!.cents }, r.ref), eb: heldEbay(r.ebay) }));
   return { ebay: {}, tcgplayer: railMemo.slice(0, limit) };
 }
 
