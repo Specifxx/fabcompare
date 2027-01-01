@@ -1,0 +1,48 @@
+{
+ "v": 1,
+ "site": "www.fabcompare.app",
+ "at": "2027-01-01T20:26:07.897Z",
+ "overall": "ok",
+ "checks": [
+  {
+   "name": "Premium tool files",
+   "status": "ok",
+   "detail": "82 US rows, 2027-01-01"
+  },
+  {
+   "name": "Live site",
+   "status": "ok",
+   "detail": "200"
+  },
+  {
+   "name": "The sealed hub",
+   "status": "ok",
+   "detail": "200"
+  },
+  {
+   "name": "Alert feed",
+   "status": "ok",
+   "detail": "200"
+  },
+  {
+   "name": "Sitemap",
+   "status": "ok",
+   "detail": "200"
+  },
+  {
+   "name": "Daily price sync",
+   "status": "ok",
+   "detail": "17.2h old"
+  },
+  {
+   "name": "Bing ping",
+   "status": "ok",
+   "detail": "last accepted 16.3h ago"
+  },
+  {
+   "name": "Catalogue size",
+   "status": "ok",
+   "detail": "149 products, 3071 offers, 76 sets"
+  }
+ ]
+}
