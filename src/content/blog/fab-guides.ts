@@ -153,6 +153,7 @@ export const whichProductFirst: Post = {
 <li>One hero for Classic Constructed at your store: an <strong>Armory Deck</strong>.</li>
 <li>Drafting, collecting or opening: a <strong>booster box</strong>, and compare it against the <a href="/blog/flesh-and-blood-booster-box-vs-case">case</a> if you want more than one.</li>
 </ul>
+<p>What each should cost new: <a href="/blog/flesh-and-blood-msrp-booster-box-armory-deck-prices">Flesh and Blood MSRP for boxes and decks</a>.</p>
 `,
   faq: [
     { q: "What is the best Flesh and Blood product for a beginner?", a: "A Silver Age deck: 55 cards plus hero and basics, ready to play, with an MSRP of US$19.90. Two decks let you teach a friend." },
