@@ -60,6 +60,7 @@ ${storyTimeline([
 
 <h2>What we'd do</h2>
 <p>For opening packs, we would buy Omens of the Third Age and compare shops first, because at this price delivery can cost more than the difference between two shops. Our <a href="/tools/best-basket">best basket tool</a> works that out for several boxes at once. For Outbreak, we would wait until release week unless you want to play it on day one. If a shop asks more than US$130 for a pre-order, you gain nothing by paying it now.</p>
+<p>The list price of each box is on <a href="/blog/flesh-and-blood-msrp-booster-box-armory-deck-prices">the Flesh and Blood MSRP page</a>.</p>
 `,
   faq: [
     { q: "What is the cheapest Flesh and Blood booster box?", a: "Of the boxes released since June 2025, Omens of the Third Age, at US$39 on TCGplayer's market price in late December 2026. Super Slam was US$43 and Mastery Pack Warrior US$44. Omens had a list price of US$129.90." },
