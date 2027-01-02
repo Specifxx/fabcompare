@@ -3,6 +3,7 @@ import { products, refCents, setById } from "@/lib/data";
 import { money } from "@/lib/format";
 import { shortName } from "@/lib/names";
 import { tokens } from "@/lib/slug";
+import { searchSets } from "@/lib/search-sets";
 import { kitBestByMarket, kitImage, kits } from "@/lib/kits";
 import { expandWords, suggestQuery } from "@/lib/search-fuzzy";
 import { rankProducts } from "@/lib/home-demand";
@@ -111,5 +112,8 @@ export function GET(req: Request) {
   // Kits fill what the cards leave: "hg aerial" finds the kit, "aerial" the card first.
   const all2 = [...hits, ...kitHits(want, Math.max(0, limit - hits.length))];
   const popular = !all2.length && want.length ? rankProducts(all.filter((p) => p.kind === "sealed")).slice(0, Math.min(limit, 8)).map(shape) : [];
-  return NextResponse.json({ hits: all2, ...(corrected ? { corrected } : {}), ...(popular.length ? { popular } : {}) }, { headers: { "Cache-Control": "public, s-maxage=21600, stale-while-revalidate=86400" } });
+  // The set the words name, and for a card's number ("GD01-001") the set it is from with its sealed product (lib/search-sets.ts).
+  const named = want.length ? searchSets(q, !all2.length ? [] : scored.slice(0, 3).map(({ i }) => all[i].setId), limit) : null;
+  if (named?.card) return NextResponse.json({ hits: named.hits, sets: named.sets, card: named.card }, { headers: { "Cache-Control": "public, s-maxage=21600, stale-while-revalidate=86400" } });
+  return NextResponse.json({ hits: all2, ...(named?.sets.length ? { sets: named.sets } : {}), ...(corrected ? { corrected } : {}), ...(popular.length ? { popular } : {}) }, { headers: { "Cache-Control": "public, s-maxage=21600, stale-while-revalidate=86400" } });
 }
